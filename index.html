@@ -58,6 +58,15 @@ body{font-family:var(--serif);color:var(--plum);background:#f6ece4;overflow-x:hi
 .page-wrap{background:#f6ece4;padding:0}
 .page-wrap + .page-wrap{margin-top:0}
 
+
+/* Moving petal borders on the sides of each page */
+.page-wrap{position:relative;overflow:hidden}
+.edge{position:absolute;top:0;bottom:0;width:20px;overflow:hidden;pointer-events:none;z-index:2;opacity:.75}
+.edge.l{left:4px}
+.edge.r{right:4px;transform:scaleX(-1)}
+.edge .strip{position:absolute;left:0;right:0;top:0;height:calc(100% + 44px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='44' viewBox='0 0 20 44'%3E%3Cpath d='M10 3C15.5 8.5 15.5 17.5 10 23C4.5 17.5 4.5 8.5 10 3Z' fill='%23f4c2b6'/%3E%3Cpath d='M10 26C13 29.5 13 36.5 10 41C7 36.5 7 29.5 10 26Z' fill='%238fb8a8'/%3E%3C/svg%3E");background-repeat:repeat-y;background-size:20px 44px;animation:flow 4s ease-in-out infinite;will-change:transform}
+@keyframes flow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(3px,-22px,0)}100%{transform:translate3d(0,-44px,0)}}
+
 /* ---------- Save the date (scratch card + countdown) ---------- */
 .save-date{background:linear-gradient(170deg,#3f7f80,#2f5f5c);padding:64px 22px 72px;text-align:center;position:relative;overflow:hidden}
 .save-date .section-title{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:#fdf6f0;margin-bottom:10px}
@@ -166,6 +175,15 @@ for (let i = 0; i < 10; i++) {
   p.style.animationDelay = (-Math.random() * 14) + 's';
   pw.appendChild(p);
 }
+
+// Moving petal borders on each page
+document.querySelectorAll('.page-wrap').forEach(w => {
+  ['l','r'].forEach(side => {
+    const e = document.createElement('div'); e.className = 'edge ' + side; e.setAttribute('aria-hidden','true');
+    const st = document.createElement('div'); st.className = 'strip';
+    e.appendChild(st); w.appendChild(e);
+  });
+});
 
 // Reveal on scroll
 const io = new IntersectionObserver(entries => {
