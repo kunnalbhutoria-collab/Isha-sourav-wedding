@@ -11,7 +11,7 @@
   :root{
     --paper:#fcfaf3; --plum:#4a2238; --maroon:#6b2a3a; --gold:#a8803e; --gold-soft:#c9a45c;
     --pink:#d6237d; --green:#3f5d2a; --leaf:#6b8f4e; --terracotta:#b5532a; --navy:#0f1b33;
-    --serif:'Cormorant Garamond', Georgia, serif; --caps:'Cinzel', Georgia, serif; --script:'Great Vibes', cursive;
+    --serif:'Cormorant Garamond', Georgia, serif; --display:'Cinzel', Georgia, serif; --rose:#d63c7d; --orchid:#d9908f; --violet:#3f7f80; --lilac:#e4a8a8; --caps:'Cinzel', Georgia, serif; --script:'Great Vibes', cursive;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:#e9e1d2;color:var(--plum);font-family:var(--serif)}
@@ -133,6 +133,42 @@
   .gate.opening .gate-hint{opacity:0}
   main{opacity:0;transition:opacity 2s ease}
   main.show{opacity:1}
+
+
+/* Moving petal borders on the sides of each page */
+.page-wrap{position:relative;overflow:hidden}
+.edge{position:absolute;top:0;bottom:0;width:20px;overflow:hidden;pointer-events:none;z-index:2;opacity:.75}
+.edge.l{left:4px}
+.edge.r{right:4px;transform:scaleX(-1)}
+.edge .strip{position:absolute;left:0;right:0;top:0;height:calc(100% + 44px);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='44' viewBox='0 0 20 44'%3E%3Cpath d='M10 3C15.5 8.5 15.5 17.5 10 23C4.5 17.5 4.5 8.5 10 3Z' fill='%23f4c2b6'/%3E%3Cpath d='M10 26C13 29.5 13 36.5 10 41C7 36.5 7 29.5 10 26Z' fill='%238fb8a8'/%3E%3C/svg%3E");background-repeat:repeat-y;background-size:20px 44px;animation:flow 4s ease-in-out infinite;will-change:transform}
+@keyframes flow{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(3px,-22px,0)}100%{transform:translate3d(0,-44px,0)}}
+
+
+/* ---------- Save the date (scratch card + countdown) ---------- */
+.save-date{background:linear-gradient(170deg,#3f7f80,#2f5f5c);padding:64px 22px 72px;text-align:center;position:relative;overflow:hidden}
+.save-date .section-title{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:#fdf6f0;margin-bottom:10px}
+.save-date .section-sub{font-style:italic;color:var(--pink);font-size:18px;margin-bottom:28px}
+.scratch-wrap{position:relative;width:min(340px,86vw);height:200px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #f4c9c4,0 16px 0 #22484a,0 26px 34px rgba(0,0,0,.4);background:var(--paper)}
+.scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;color:var(--plum)}
+.scratch-under .s-day{font-family:var(--display);font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--rose)}
+.scratch-under .s-date{font-family:var(--display);font-size:42px;line-height:1.1}
+.scratch-under .s-what{font-style:italic;font-size:19px}
+.scratch-under a{font-family:var(--display);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--plum);text-decoration:none;border-bottom:1px solid var(--orchid);margin-top:8px;padding-bottom:2px}
+#scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity 1.2s ease,visibility 1.2s}
+#scratch.done{opacity:0;visibility:hidden}
+.scratch-hint{margin-top:24px;font-style:italic;font-size:17px;color:var(--pink);transition:opacity .6s}
+.burst{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pink);pointer-events:none;animation:burst 1.4s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:340px;margin:30px auto 0}
+.countdown div{background:var(--paper);border:1px solid var(--lilac);border-radius:14px;padding:10px 0;box-shadow:0 6px 16px rgba(24,8,36,.25)}
+.countdown b{display:block;font-family:var(--display);font-size:24px;font-weight:600;color:var(--plum)}
+.countdown span{display:block;font-family:var(--display);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet);margin-top:4px}
+.countdown-note{font-size:15px;font-style:italic;color:var(--pink);margin-top:14px}
+
+/* Music toggle */
+.music{position:fixed;right:14px;bottom:14px;z-index:30;font-family:var(--display);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:9px 14px;border-radius:30px;border:1px solid var(--orchid);background:var(--paper);color:var(--plum);cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.music.show{display:block}
+
 </style>
 </head>
 <body>
@@ -160,12 +196,6 @@
         <div class="date reveal delay-2">25<sup>th</sup> - 26<sup>th</sup> January, 2027</div>
         <div class="place reveal delay-2">ITC Fortune Select<br>Siliguri</div>
         <div class="hashtag reveal delay-3">#SoUAndIShallBe</div>
-        <div class="countdown reveal delay-4" aria-label="Countdown to the Haldi Carnival">
-          <div><b id="cd-d">--</b><small>Days</small></div>
-          <div><b id="cd-h">--</b><small>Hours</small></div>
-          <div><b id="cd-m">--</b><small>Min</small></div>
-          <div><b id="cd-s">--</b><small>Sec</small></div>
-        </div>
       </div>
     </div>
     <div class="cover-bottom-spacer"></div>
@@ -184,6 +214,29 @@
       <p class="parents reveal delay-3">Grand S/o of Late Sarbati Devi &amp; Late Magalchand Agarwal<br>S/o Smt. Kusum &amp; Shri Mohan Lal Agarwal</p>
     </div>
     <div class="spacer"></div>
+  </section>
+
+    <!-- Save the date: scratch card and countdown -->
+  <section class="save-date">
+    <div class="section-title reveal">Save the Date</div>
+    <div class="section-sub reveal">Scratch the card to reveal the day</div>
+    <div class="scratch-wrap reveal" id="scratchWrap">
+      <div class="scratch-under">
+        <div class="s-day">Monday</div>
+        <div class="s-date">25 January</div>
+        <div class="s-what">Haldi Carnival · 12:30 pm onwards</div>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Haldi+Carnival+-+Isha+%26+Sourav&amp;dates=20270125T070000Z/20270125T100000Z&amp;location=ITC+Fortune+Select+Siliguri" target="_blank" rel="noopener">Add to calendar</a>
+      </div>
+      <canvas id="scratch" role="img" aria-label="Scratch card: scratch to reveal the date"></canvas>
+    </div>
+    <div class="scratch-hint reveal" id="scratchHint">Use your finger or mouse to scratch</div>
+    <div class="countdown reveal" aria-label="Countdown to the Haldi Carnival">
+      <div><b id="cd-d">00</b><span>Days</span></div>
+      <div><b id="cd-h">00</b><span>Hours</span></div>
+      <div><b id="cd-m">00</b><span>Mins</span></div>
+      <div><b id="cd-s">00</b><span>Secs</span></div>
+    </div>
+    <div class="countdown-note reveal">Counting down to the Haldi Carnival</div>
   </section>
 
   <!-- 3. Haldi Carnival -->
@@ -280,6 +333,10 @@
   </section>
 
 </main>
+<audio id="bgm" src="sitar-raga.mp3" preload="auto"></audio>
+<button class="music" id="musicBtn" type="button">Pause music</button>
+
+
 
 <script>
   // Reveal each block as it scrolls into view
@@ -332,11 +389,192 @@
     setTimeout(() => {
       gate.classList.add('gone');
       document.getElementById('site').classList.add('show');
+      document.getElementById('musicBtn').classList.add('show');
+      startMusic();
     }, 1900);
   }
   env.addEventListener('click', open);
   env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 })();
+</script>
+<script>
+// Scratch card: a few strokes reveal the date
+(function () {
+  const wrap = document.getElementById('scratchWrap');
+  const cv = document.getElementById('scratch');
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  const REVEAL_AT = 0.22;
+  let drawing = false, last = null, checks = 0, finished = false;
+
+  function paintFoil() {
+    const w = cv.width, h = cv.height;
+    ctx.globalCompositeOperation = 'source-over';
+    const g = ctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#f7a7b8');
+    g.addColorStop(0.35, '#fbe0e6');
+    g.addColorStop(0.6, '#e8408a');
+    g.addColorStop(1, '#f6c3cf');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 320; i++) {
+      ctx.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.18).toFixed(3) + ')';
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1.4, 1.4);
+    }
+    ctx.strokeStyle = 'rgba(90,58,42,.55)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(12, 12, w - 24, h - 24);
+    ctx.fillStyle = 'rgba(90,58,42,.92)';
+    ctx.font = '600 15px Cinzel, Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('S C R A T C H   H E R E', w / 2, h / 2);
+  }
+
+  function size() {
+    const r = wrap.getBoundingClientRect();
+    cv.width = Math.round(r.width);
+    cv.height = Math.round(r.height);
+    if (!finished) paintFoil();
+  }
+
+  function pos(e) {
+    const r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function stroke(from, to) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 46;
+    ctx.beginPath();
+    ctx.moveTo(from.x, from.y);
+    ctx.lineTo(to.x, to.y);
+    ctx.stroke();
+  }
+
+  function removedShare() {
+    const data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    let clear = 0, total = 0;
+    for (let i = 3; i < data.length; i += 32) { total++; if (data[i] < 40) clear++; }
+    return clear / total;
+  }
+
+  function reveal() {
+    if (finished) return;
+    finished = true;
+    cv.classList.add('done');
+    document.getElementById('scratchHint').textContent = 'Saved. See you on 25 January.';
+    const r = wrap.getBoundingClientRect();
+    for (let i = 0; i < 14; i++) {
+      const sp = document.createElement('span');
+      sp.className = 'burst';
+      const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 80;
+      sp.style.left = (r.width / 2) + 'px';
+      sp.style.top = (r.height / 2) + 'px';
+      sp.style.setProperty('--dx', Math.cos(a) * d + 'px');
+      sp.style.setProperty('--dy', Math.sin(a) * d + 'px');
+      wrap.appendChild(sp);
+      setTimeout(() => sp.remove(), 1500);
+    }
+  }
+
+  cv.addEventListener('pointerdown', e => {
+    if (finished) return;
+    drawing = true;
+    cv.setPointerCapture(e.pointerId);
+    last = pos(e);
+    stroke(last, last);
+  });
+  cv.addEventListener('pointermove', e => {
+    if (!drawing || finished) return;
+    const p = pos(e);
+    stroke(last, p);
+    last = p;
+    if (++checks % 6 === 0 && removedShare() > REVEAL_AT) reveal();
+  });
+  const stop = () => {
+    drawing = false;
+    if (!finished && removedShare() > REVEAL_AT) reveal();
+  };
+  cv.addEventListener('pointerup', stop);
+  cv.addEventListener('pointercancel', stop);
+
+  window.addEventListener('resize', size);
+  size();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!finished) paintFoil(); });
+})();
+
+
+// Background music, routed through Web Audio so the fades work on iPhone too.
+// Plays once, fades out before the end, stays silent briefly, then fades back in from the start.
+const bgm = document.getElementById('bgm');
+const TARGET_GAIN = 0.5;
+const SILENCE_MS = 1800;
+let actx = null, gainNode = null;
+let playing = false, restartTimer = null, fadingOut = false;
+
+function ensureAudio() {
+  if (actx) return;
+  actx = new (window.AudioContext || window.webkitAudioContext)();
+  const source = actx.createMediaElementSource(bgm);
+  gainNode = actx.createGain();
+  gainNode.gain.value = 0;
+  source.connect(gainNode);
+  gainNode.connect(actx.destination);
+}
+function fadeGain(to, seconds) {
+  const t = actx.currentTime;
+  gainNode.gain.cancelScheduledValues(t);
+  gainNode.gain.setValueAtTime(gainNode.gain.value, t);
+  gainNode.gain.linearRampToValueAtTime(to, t + seconds);
+}
+function playFromStart() {
+  fadingOut = false;
+  bgm.currentTime = 0;
+  const p = bgm.play();
+  if (p && p.catch) p.catch(() => {});
+  fadeGain(TARGET_GAIN, 4);
+}
+function startMusic() {
+  try {
+    ensureAudio();
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) { return; }
+  playing = true;
+  playFromStart();
+  document.getElementById('musicBtn').textContent = 'Pause music';
+}
+function pauseMusic() {
+  playing = false;
+  clearTimeout(restartTimer);
+  if (actx) fadeGain(0, 0.8);
+  setTimeout(() => { if (!playing) bgm.pause(); }, 900);
+  document.getElementById('musicBtn').textContent = 'Play music';
+}
+bgm.addEventListener('timeupdate', () => {
+  if (!playing || fadingOut || !bgm.duration) return;
+  if (bgm.duration - bgm.currentTime < 2.5) {
+    fadingOut = true;
+    fadeGain(0, 2);
+  }
+});
+bgm.addEventListener('ended', () => {
+  if (!playing) return;
+  restartTimer = setTimeout(() => { if (playing) playFromStart(); }, SILENCE_MS);
+});
+document.getElementById('musicBtn').addEventListener('click', () => playing ? pauseMusic() : startMusic());
+
+// Open the envelope: the flap lifts, the envelope fades, the card fades up, then the invitation fades in
+
+// Moving petal borders on each section
+document.querySelectorAll('.page, .save-date').forEach(w => {
+  ['l','r'].forEach(side => {
+    const e = document.createElement('div'); e.className = 'edge ' + side; e.setAttribute('aria-hidden','true');
+    const st = document.createElement('div'); st.className = 'strip';
+    e.appendChild(st); w.appendChild(e);
+  });
+});
 </script>
 </body>
 </html>
