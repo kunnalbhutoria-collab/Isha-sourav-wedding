@@ -145,10 +145,11 @@
 
 
 /* ---------- Save the date (scratch card + countdown) ---------- */
-.save-date{background:linear-gradient(170deg,#3f7f80,#2f5f5c);padding:64px 22px 72px;text-align:center;position:relative;overflow:hidden}
-.save-date .section-title{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:#fdf6f0;margin-bottom:10px}
-.save-date .section-sub{font-style:italic;color:var(--pink);font-size:18px;margin-bottom:28px}
-.scratch-wrap{position:relative;width:min(340px,86vw);height:200px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #f4c9c4,0 16px 0 #22484a,0 26px 34px rgba(0,0,0,.4);background:var(--paper)}
+.save-date > *{position:relative;z-index:1}
+  .save-date{background:linear-gradient(#c79aaa 0,#dcb4c0 28%,#f2e3e8 62%,#f7f0f3 100%);padding:170px 22px 72px;text-align:center;position:relative;overflow:hidden}
+.save-date .section-title{font-family:var(--display);font-weight:600;font-size:26px;letter-spacing:4px;text-transform:uppercase;color:#3d1d2f;margin-bottom:10px}
+.save-date .section-sub{font-style:italic;color:#8c2d5c;font-size:18px;margin-bottom:28px}
+.scratch-wrap{position:relative;width:min(340px,86vw);height:200px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px #f4c9c4,0 16px 0 #b87d93,0 26px 34px rgba(0,0,0,.4);background:var(--paper)}
 .scratch-under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;color:var(--plum)}
 .scratch-under .s-day{font-family:var(--display);font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--rose)}
 .scratch-under .s-date{font-family:var(--display);font-size:42px;line-height:1.1}
@@ -156,14 +157,14 @@
 .scratch-under a{font-family:var(--display);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--plum);text-decoration:none;border-bottom:1px solid var(--orchid);margin-top:8px;padding-bottom:2px}
 #scratch{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity 1.2s ease,visibility 1.2s}
 #scratch.done{opacity:0;visibility:hidden}
-.scratch-hint{margin-top:24px;font-style:italic;font-size:17px;color:var(--pink);transition:opacity .6s}
+.scratch-hint{margin-top:24px;font-style:italic;font-size:17px;color:#8c2d5c;transition:opacity .6s}
 .burst{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--pink);pointer-events:none;animation:burst 1.4s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:340px;margin:30px auto 0}
 .countdown div{background:var(--paper);border:1px solid var(--lilac);border-radius:14px;padding:10px 0;box-shadow:0 6px 16px rgba(24,8,36,.25)}
 .countdown b{display:block;font-family:var(--display);font-size:24px;font-weight:600;color:var(--plum)}
 .countdown span{display:block;font-family:var(--display);font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--violet);margin-top:4px}
-.countdown-note{font-size:15px;font-style:italic;color:var(--pink);margin-top:14px}
+.countdown-note{font-size:15px;font-style:italic;color:#8c2d5c;margin-top:14px}
 
 /* Music toggle */
 .music{position:fixed;right:14px;bottom:14px;z-index:30;font-family:var(--display);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:9px 14px;border-radius:30px;border:1px solid var(--orchid);background:var(--paper);color:var(--plum);cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
@@ -218,6 +219,7 @@
 
     <!-- Save the date: scratch card and countdown -->
   <section class="save-date">
+    <img src="img/top_tilak.jpg" alt="" style="position:absolute;top:0;left:0;width:100%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)">
     <div class="section-title reveal">Save the Date</div>
     <div class="section-sub reveal">Scratch the card to reveal the day</div>
     <div class="scratch-wrap reveal" id="scratchWrap">
