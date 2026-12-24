@@ -125,7 +125,7 @@
   .env-back{position:absolute;inset:0;background:linear-gradient(160deg,#fdf6f0,#f8e0dc);border-radius:10px;box-shadow:0 22px 44px rgba(90,58,42,.28);border:1px solid #d9908f}
   .env-front{position:absolute;inset:0;z-index:3;background:linear-gradient(170deg,#f8e6e0,#eec3bd);border-radius:10px;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
   .env-flap{position:absolute;left:0;right:0;top:0;height:60%;z-index:4;background:linear-gradient(180deg,#fdf6f0,#f3d3cc);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform 1.3s cubic-bezier(.45,.05,.25,1),z-index 0s 1.3s;border-radius:10px 10px 0 0}
-  .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 35% 30%,#f7a7b8,#e8408a 70%,#b8296a);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 8px 18px rgba(90,58,42,.35);font-family:var(--script);font-size:40px;color:#fdf6f0;transition:opacity .7s ease,transform .9s ease}
+  .seal{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fcfaf3;box-shadow:0 0 0 3px rgba(255,255,255,.55),0 8px 18px rgba(90,58,42,.35);font-family:var(--script);font-size:40px;color:#fdf6f0;transition:opacity .7s ease,transform .9s ease}
   .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
   .envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
   .envelope.open{opacity:0}
@@ -184,7 +184,7 @@
     <div class="env-back"></div>
     <div class="env-front"></div>
     <div class="env-flap"></div>
-    <div class="seal">S</div>
+    <div class="seal"><img src="img/monogram.png" alt="Isha and Sourav monogram" style="width:58px;height:auto;display:block"></div>
   </div>
   <p class="gate-hint" id="hint">Tap the seal to open</p>
 </div>
@@ -201,19 +201,19 @@
       <div class="scratch-under">
         <div class="s-day">Monday</div>
         <div class="s-date">25 January</div>
-        <div class="s-what">Haldi Carnival · 12:30 pm onwards</div>
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Haldi+Carnival+-+Isha+%26+Sourav&amp;dates=20270125T070000Z/20270125T100000Z&amp;location=ITC+Fortune+Select+Siliguri" target="_blank" rel="noopener">Add to calendar</a>
+        <div class="s-what">12:30 pm onwards</div>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Isha+%26+Sourav+Wedding&amp;dates=20270125T070000Z/20270125T100000Z&amp;location=ITC+Fortune+Select+Siliguri" target="_blank" rel="noopener">Add to calendar</a>
       </div>
       <canvas id="scratch" role="img" aria-label="Scratch card: scratch to reveal the date"></canvas>
     </div>
     <div class="scratch-hint reveal" id="scratchHint">Use your finger or mouse to scratch</div>
-    <div class="countdown reveal" aria-label="Countdown to the Haldi Carnival">
+    <div class="countdown reveal" aria-label="Countdown to the celebrations">
       <div><b id="cd-d">00</b><span>Days</span></div>
       <div><b id="cd-h">00</b><span>Hours</span></div>
       <div><b id="cd-m">00</b><span>Mins</span></div>
       <div><b id="cd-s">00</b><span>Secs</span></div>
     </div>
-    <div class="countdown-note reveal">Counting down to the Haldi Carnival</div>
+    <div class="countdown-note reveal">Counting down to the celebrations</div>
   </section>
   <section class="venue-foot">
     <p class="venue-line">ITC Fortune Select, Siliguri</p>
