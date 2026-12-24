@@ -170,6 +170,12 @@
 .music{position:fixed;right:14px;bottom:14px;z-index:30;font-family:var(--display);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:9px 14px;border-radius:30px;border:1px solid var(--orchid);background:var(--paper);color:var(--plum);cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2)}
 .music.show{display:block}
 
+
+  .video-wrap{background:#000;display:flex;justify-content:center}
+  .video-wrap video{display:block;width:100%;max-width:478px;height:auto;aspect-ratio:478/850;max-height:100vh;background:#000;object-fit:contain}
+  .venue-foot{background:#f7f0f3;padding:26px 22px 40px;text-align:center;color:#4a2238}
+  .venue-foot .venue-line{font-family:var(--display);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin:0 0 10px}
+  .venue-foot a{font-family:var(--display);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#4a2238;border-bottom:1px solid #d9908f;text-decoration:none;padding-bottom:2px}
 </style>
 </head>
 <body>
@@ -183,41 +189,10 @@
   <p class="gate-hint" id="hint">Tap the seal to open</p>
 </div>
 <main id="site">
-
-  <!-- 1. Cover -->
-  <section class="page cover" id="cover">
-    <img class="band-bottom" src="img/bg_cover_bottom.jpg" alt="">
-    <div class="arch">
-      <div class="arch-shape" aria-hidden="true"></div>
-      <div style="position:relative;padding:0 22px 20px">
-        <img class="shloka" src="img/shloka.jpg" alt="">
-        <img class="ganesha" src="img/ganesha.png" alt="">
-        <img class="monogram" src="img/monogram.png" alt="Isha and Sourav monogram">
-        <div class="couple-names reveal delay-1">ISHA &amp; SOURAV</div>
-        <div class="date reveal delay-2">25<sup>th</sup> - 26<sup>th</sup> January, 2027</div>
-        <div class="place reveal delay-2">ITC Fortune Select<br>Siliguri</div>
-        <div class="hashtag reveal delay-3">#SoUAndIShallBe</div>
-      </div>
-    </div>
-    <div class="cover-bottom-spacer"></div>
+  <section class="video-wrap">
+    <video id="invite-video" src="invite_video.mp4" controls playsinline preload="auto" aria-label="Isha and Sourav wedding invitation"></video>
   </section>
-
-  <!-- 2. Intro -->
-  <section class="page intro">
-    <img class="band-bottom" src="img/bg_intro_bottom.jpg" alt="">
-    <div style="margin-top:36px">
-      <p class="lead reveal">With hearts full of excitement and joy,<br>Bhutoria Family invite you to the wedding celebration</p>
-      <p class="of reveal delay-1">of</p>
-      <div class="bride-name reveal delay-1">Isha</div>
-      <p class="parents reveal delay-2">Grand D/o of Late Vimla Devi &amp; Late Shri Sumermal Bhutoria<br>D/o Smt. Sarla &amp; Shri Narendra Bhutoria</p>
-      <div class="amp reveal delay-2">&amp;</div>
-      <div class="groom-name reveal delay-3">Sourav</div>
-      <p class="parents reveal delay-3">Grand S/o of Late Sarbati Devi &amp; Late Magalchand Agarwal<br>S/o Smt. Kusum &amp; Shri Mohan Lal Agarwal</p>
-    </div>
-    <div class="spacer"></div>
-  </section>
-
-    <!-- Save the date: scratch card and countdown -->
+  <!-- Save the date: scratch card and countdown -->
   <section class="save-date">
     <img src="img/top_tilak.jpg" alt="" style="position:absolute;top:0;left:0;width:100%;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent)">
     <div class="section-title reveal">Save the Date</div>
@@ -240,103 +215,11 @@
     </div>
     <div class="countdown-note reveal">Counting down to the Haldi Carnival</div>
   </section>
-
-  <!-- 3. Haldi Carnival -->
-  <section class="page haldi">
-    <img class="band-top" src="img/top_haldi.jpg" alt="" style="position:absolute;top:0">
-    <img class="band-bottom" src="img/bg_haldi_bottom.jpg" alt="">
-    <div style="margin-top:130px">
-      <h2 class="head reveal">Haldi Carnival</h2>
-      <p class="sub reveal delay-1">Splash of Haldi, Whiff of Chandan<br>Tunes of Music &amp; Loads of Laughter &amp; Fun!</p>
-      <div class="date-row reveal delay-2"><span class="rule"></span><span>Monday</span><span class="big">25<sup>th</sup></span><span>January</span><span class="rule"></span></div>
-      <p class="time reveal delay-2">12:30 pm onwards</p>
-      <p class="venue reveal delay-3">Pool Side, Roof Top<br>ITC Fortune Select</p>
-    </div>
-    <div class="spacer"></div>
+  <section class="venue-foot">
+    <p class="venue-line">ITC Fortune Select, Siliguri</p>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=ITC+Fortune+Select+Siliguri" target="_blank" rel="noopener">Open in Google Maps</a>
   </section>
-
-  <!-- 4. Tilak & Sangeet -->
-  <section class="page tilak">
-    <img class="band-top" src="img/top_tilak.jpg" alt="" style="position:absolute;top:0">
-    <img class="band-bottom" src="img/bg_tilak_bottom.jpg" alt="">
-    <div style="margin-top:130px">
-      <h2 class="head reveal">Tilak &amp; Sangeet</h2>
-      <p class="sub reveal delay-1">An evening of fun, music &amp; dance</p>
-      <div class="date-row reveal delay-2"><span class="rule"></span><span>Monday</span><span class="big">25<sup>th</sup></span><span>January</span><span class="rule"></span></div>
-      <p class="time reveal delay-2">6:00 pm onwards</p>
-      <p class="venue reveal delay-3">Sampada Hall, Ground Floor<br>ITC Fortune Select</p>
-    </div>
-    <div class="spacer"></div>
-  </section>
-
-  <!-- 5. Mayra -->
-  <section class="page mayra">
-    <img class="band-top" src="img/top_mayra.jpg" alt="" style="position:absolute;top:0">
-    <img class="band-bottom" src="img/bg_mayra_bottom.jpg" alt="">
-    <div style="margin-top:120px">
-      <h2 class="head reveal">Mayra</h2>
-      <p class="sub reveal delay-1">Bhaat bharan ne aayo,<br>Biro mharo, Bhaat bharan ne aayo</p>
-      <div class="date-row reveal delay-2"><span class="rule"></span><span>Tuesday</span><span class="big">26<sup>th</sup></span><span>January</span><span class="rule"></span></div>
-      <p class="time reveal delay-2">11:30 am onwards</p>
-      <p class="venue reveal delay-3">Alfresco Lawn, 3rd Floor<br>ITC Fortune Select</p>
-    </div>
-    <div class="spacer"></div>
-  </section>
-
-  <!-- 6. Reception & Phera -->
-  <section class="page reception">
-    <img class="band-top" src="img/top_reception.jpg" alt="" style="position:absolute;top:0">
-    <img class="band-bottom" src="img/bg_reception_bottom.jpg" alt="">
-    <div style="margin-top:120px">
-      <h2 class="head reveal">Reception &amp; Phera</h2>
-      <p class="sub reveal delay-1">Let's celebrate the beginning of<br>their happily ever after</p>
-      <div class="date-row reveal delay-2"><span class="rule"></span><span>Tuesday</span><span class="big">26<sup>th</sup></span><span>January</span><span class="rule"></span></div>
-      <div class="split reveal delay-3">
-        <div><div class="script">Reception</div><p>7:00 pm onwards<br>Sampada Hall, Ground Floor</p></div>
-        <div><div class="script">Phera</div><p>11:30 pm onwards<br>Pool Side, Roof Top</p></div>
-      </div>
-      <p class="venue reveal delay-4" style="margin-top:22px">ITC Fortune Select</p>
-    </div>
-    <div class="spacer"></div>
-  </section>
-
-  <!-- 7. Families -->
-  <section class="page families">
-    <img class="band-bottom" src="img/bg_families_bottom.jpg" alt="">
-    <div style="margin-top:30px">
-      <div class="block reveal"><h2>Dadera Side</h2>
-        <p class="names">Sunil, Sushila, Sanjay, Usha, Kunnal,<br>Saurabh &amp; entire Bhutoria Family</p>
-        <p class="names">(Ladnun - Mumbai)</p></div>
-      <div class="block reveal delay-1"><h2>Special Invitee</h2>
-        <p class="names">Umed &amp; Bela Gunecha<br>Satyam &amp; Shikha Daglia</p></div>
-      <div class="block reveal delay-2"><h2>Nanihal Paksh</h2>
-        <p class="names">Divine blessings of Late Shri Kewal Chand,<br>Sohan Devi &amp; Gyana Devi Bhurat</p>
-        <p class="names" style="margin-top:14px">Poonamchand, Mishrimal, Pukhraj, Rajesh,<br>Manoj, Suresh, Naresh, Arihant, Siddhartha,<br>Yashraj, Naman, Shubam, Jinendra Bhurat</p>
-        <p class="names" style="margin-top:14px">(Kuchera – Kolkata – Malda)</p></div>
-      <div class="block reveal delay-3"><h2>Warm Regards</h2>
-        <p class="names">Come celebrate our Masi's happily ever after with us!</p>
-        <p class="names">Love, Namaya &amp; Hridaan</p></div>
-    </div>
-    <div class="spacer"></div>
-  </section>
-
-  <!-- 8. Bride / Groom / RSVP -->
-  <section class="page bride">
-    <img class="band-bottom" src="img/bg_bride_bottom.jpg" alt="">
-    <div style="margin-top:30px">
-      <div class="block reveal"><h2>Bride Side</h2>
-        <p class="info">International Trade Impex,<br>Snap Solutions<br>93239 12306<br>Bombay/Pune/Gujarat</p></div>
-      <div class="block reveal delay-1"><h2>Groom Side</h2>
-        <p class="info">Shree Dhansiram Stores,<br>Subham &amp; Co. (CA)<br>97330 45157 / 78274 82447<br>D.S. Gurung Road, Kalimpong</p></div>
-      <div class="block reveal delay-2"><h2>RSVP</h2>
-        <p class="info">Narendra Bhutoria - 93239 12306<br>Sarla Bhutoria - 99204 75768<br>Kunnal Bhutoria - 90823 93412</p></div>
-    </div>
-    <div class="spacer"></div>
-  </section>
-
 </main>
-<audio id="bgm" src="sitar-raga.mp3" preload="auto"></audio>
-<button class="music" id="musicBtn" type="button">Pause music</button>
 
 
 
@@ -391,8 +274,7 @@
     setTimeout(() => {
       gate.classList.add('gone');
       document.getElementById('site').classList.add('show');
-      document.getElementById('musicBtn').classList.add('show');
-      startMusic();
+      document.getElementById('invite-video').play().catch(() => {});
     }, 1900);
   }
   env.addEventListener('click', open);
@@ -508,66 +390,6 @@
 })();
 
 
-// Background music, routed through Web Audio so the fades work on iPhone too.
-// Plays once, fades out before the end, stays silent briefly, then fades back in from the start.
-const bgm = document.getElementById('bgm');
-const TARGET_GAIN = 0.5;
-const SILENCE_MS = 1800;
-let actx = null, gainNode = null;
-let playing = false, restartTimer = null, fadingOut = false;
-
-function ensureAudio() {
-  if (actx) return;
-  actx = new (window.AudioContext || window.webkitAudioContext)();
-  const source = actx.createMediaElementSource(bgm);
-  gainNode = actx.createGain();
-  gainNode.gain.value = 0;
-  source.connect(gainNode);
-  gainNode.connect(actx.destination);
-}
-function fadeGain(to, seconds) {
-  const t = actx.currentTime;
-  gainNode.gain.cancelScheduledValues(t);
-  gainNode.gain.setValueAtTime(gainNode.gain.value, t);
-  gainNode.gain.linearRampToValueAtTime(to, t + seconds);
-}
-function playFromStart() {
-  fadingOut = false;
-  bgm.currentTime = 0;
-  const p = bgm.play();
-  if (p && p.catch) p.catch(() => {});
-  fadeGain(TARGET_GAIN, 4);
-}
-function startMusic() {
-  try {
-    ensureAudio();
-    if (actx.state === 'suspended') actx.resume();
-  } catch (e) { return; }
-  playing = true;
-  playFromStart();
-  document.getElementById('musicBtn').textContent = 'Pause music';
-}
-function pauseMusic() {
-  playing = false;
-  clearTimeout(restartTimer);
-  if (actx) fadeGain(0, 0.8);
-  setTimeout(() => { if (!playing) bgm.pause(); }, 900);
-  document.getElementById('musicBtn').textContent = 'Play music';
-}
-bgm.addEventListener('timeupdate', () => {
-  if (!playing || fadingOut || !bgm.duration) return;
-  if (bgm.duration - bgm.currentTime < 2.5) {
-    fadingOut = true;
-    fadeGain(0, 2);
-  }
-});
-bgm.addEventListener('ended', () => {
-  if (!playing) return;
-  restartTimer = setTimeout(() => { if (playing) playFromStart(); }, SILENCE_MS);
-});
-document.getElementById('musicBtn').addEventListener('click', () => playing ? pauseMusic() : startMusic());
-
-// Open the envelope: the flap lifts, the envelope fades, the card fades up, then the invitation fades in
 
 // Moving petal borders on each section
 document.querySelectorAll('.page, .save-date').forEach(w => {
