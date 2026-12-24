@@ -14,7 +14,8 @@
   --blush:#fbe9f1;      /* soft pink section background */
   --lavender:#f4ecfb;   /* soft lilac section background */
   --pink:#f5cad9;       /* light accent on dark */
-  --rose:#c2578f;       /* magenta-pink accent on light */
+  --brand:#e8408a;      /* monogram pink */
+  --rose:#d7337a;       /* brand pink from the monogram, for text on light */
   --orchid:#a46bc4;     /* mid purple */
   --lilac:#d9b8ee;      /* light purple accent */
   --violet:#5b2a7e;     /* purple section background */
@@ -55,7 +56,8 @@ body{font-family:var(--serif);color:var(--ink);background:var(--paper);overflow-
 .paper{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;width:min(330px,84vw);padding:40px 24px;background:var(--paper);border:1px solid var(--orchid);border-radius:8px;box-shadow:0 26px 50px rgba(74,31,99,.3);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translate(-50%,-40%) scale(.86);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
 .paper::before{content:"";position:absolute;inset:8px;border:1px solid rgba(164,107,196,.6);border-radius:5px}
 .gate.opening .paper{opacity:1;transform:translate(-50%,-50%) scale(1);transition-delay:.9s}
-.paper .p-mono{font-family:var(--script);font-size:58px;line-height:1;color:var(--plum)}
+.sou-logo{display:block;width:min(170px,50vw);height:auto;margin:0 auto;mix-blend-mode:multiply}
+.paper .p-mono{display:none}
 .paper .p-names{font-family:var(--display);font-size:19px;letter-spacing:2px;color:var(--plum);margin-top:10px}
 .gate-hint{font-family:var(--display);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--plum);position:relative;z-index:1;transition:opacity .8s ease}
 .gate.opening .gate-hint{opacity:0}
@@ -81,7 +83,7 @@ section{padding:72px 22px;text-align:center;position:relative;overflow:hidden}
 .ganesha{display:block;width:104px;height:104px;margin:0 auto}
 .invocation{font-family:var(--deva);font-size:21px;color:var(--plum);margin-top:6px}
 .invocation-sub{font-style:italic;font-size:16px;color:var(--rose);margin-top:2px}
-.hero .mono{font-family:var(--script);font-size:112px;line-height:1;margin-top:8px}
+.hero-logo{width:min(200px,58vw);margin:8px auto 0}
 .hero h2{font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:3px;line-height:1.25;margin:0 0 8px;color:var(--plum)}
 .hero h2 .amp{font-family:var(--script);font-size:40px;letter-spacing:0;text-transform:none;display:inline-block;margin:0 4px;color:var(--rose)}
 .venue-line{font-size:19px;margin-top:8px;line-height:1.5;color:var(--rose);font-style:italic}
@@ -164,7 +166,7 @@ section{padding:72px 22px;text-align:center;position:relative;overflow:hidden}
 .btn{font-family:var(--display);font-size:12px;letter-spacing:3px;text-transform:uppercase;padding:14px 30px;border:1px solid var(--pink);border-radius:40px;background:var(--pink);color:var(--plum-deep);cursor:pointer;text-decoration:none;display:inline-block}
 .btn:hover{background:var(--blush)}
 footer{position:relative;padding:20px 20px 64px;text-align:center;background:var(--plum-deep);color:var(--pink);overflow:hidden}
-footer .mono{font-family:var(--script);font-size:58px;line-height:1}
+.footer-logo{width:min(150px,44vw);background:var(--paper);border-radius:22px;padding:10px;mix-blend-mode:normal;margin-bottom:12px}
 footer p{font-family:var(--display);font-size:11px;letter-spacing:3px;text-transform:uppercase}
 .lotus{display:block;width:min(320px,88vw);height:auto;margin:0 auto 8px}
 
@@ -187,7 +189,7 @@ footer p{font-family:var(--display);font-size:11px;letter-spacing:3px;text-trans
     <div class="seal">S</div>
   </div>
   <div class="paper" aria-hidden="true">
-    <div class="p-mono">SoU</div>
+    <img class="sou-logo" src="sou-monogram.jpg" alt="SoU monogram">
     <div class="p-names">Isha &amp; Sourav</div>
   </div>
   <p class="gate-hint" id="hint">Tap the seal to open</p>
@@ -219,7 +221,7 @@ footer p{font-family:var(--display);font-size:11px;letter-spacing:3px;text-trans
       <div class="invocation">ॐ श्री गणेशाय नमः</div>
       <div class="invocation-sub">Auspicious beginnings, with blessings</div>
       <svg class="garland" id="garland" viewBox="0 0 360 90" aria-hidden="true"></svg>
-      <div class="mono metal">SoU</div>
+      <img class="sou-logo hero-logo" src="sou-monogram.jpg" alt="SoU monogram">
       <h2 class="reveal">Isha <span class="amp">&amp;</span> Sourav</h2>
       <div class="venue-line reveal">ITC Fortune Select, Siliguri</div>
       <div class="tag reveal">#SoUAndIShallBe</div>
@@ -373,7 +375,7 @@ footer p{font-family:var(--display);font-size:11px;letter-spacing:3px;text-trans
         <path d="M180 92 C248 86 276 64 270 40 C238 52 214 74 180 92Z" opacity=".85"/>
       </g>
     </svg>
-    <div class="mono metal">SoU</div>
+    <img class="sou-logo footer-logo" src="sou-monogram.jpg" alt="SoU monogram">
     <p>#SoUAndIShallBe</p>
     <p style="margin-top:10px;font-family:var(--serif);font-style:italic;font-size:15px;letter-spacing:0;text-transform:none;color:var(--pink)">With love, the Bhutoria &amp; Agarwal families</p>
   </footer>
