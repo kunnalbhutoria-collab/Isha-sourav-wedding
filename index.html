@@ -38,13 +38,13 @@
 
   /* Cover */
   .cover{background:linear-gradient(#e8aea7 0,#e8aea7 9%,#fcfaf3 9.5%,#fcfaf3 100%)}
-  .arch{position:relative;margin:4px auto 0;width:86%;height:auto;padding-top:14px}
+  .arch{position:relative;margin:4px auto 0;width:88%;height:auto;padding-top:14px}
   .arch-shape{position:absolute;inset:0;background:var(--paper);border-radius:999px 999px 0 0;box-shadow:0 0 0 3px #e0a27a inset}
   .cover .shloka{width:150px;height:auto;margin:10px auto 0;display:block;opacity:.9}
   .cover .ganesha{width:52px;height:auto;display:block;margin:22px auto 0;}
   .cover .monogram{width:200px;height:auto;display:block;margin:18px auto 0;}
-  .couple-names{font-family:var(--caps);font-weight:700;color:var(--pink);font-size:30px;letter-spacing:.04em;margin:14px 0 0}
-  .cover .date{font-family:var(--caps);font-weight:700;color:var(--green);font-size:20px;margin:26px 0 0}
+  .couple-names{font-family:var(--caps);font-weight:700;color:var(--pink);font-size:23px;letter-spacing:.02em;margin:14px 0 0;white-space:nowrap}
+  .cover .date{font-family:var(--caps);font-weight:700;color:var(--green);font-size:16px;margin:26px 0 0;white-space:nowrap}
   .cover .place{color:var(--leaf);font-size:19px;line-height:1.4;margin:6px 0 0}
   .hashtag{font-style:italic;color:var(--pink);font-size:17px;margin:26px 0 0}
   .countdown{display:flex;justify-content:center;gap:10px;margin:18px auto 0;font-family:var(--caps)}
@@ -129,11 +129,6 @@
   .envelope.open .env-flap{transform:rotateX(180deg);z-index:1}
   .envelope.open .seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
   .envelope.open{opacity:0}
-  .paper-card{position:absolute;left:50%;top:50%;z-index:3;pointer-events:none;width:min(330px,84vw);padding:40px 24px;background:#fcfaf3;border:1px solid #d9908f;border-radius:8px;box-shadow:0 26px 50px rgba(90,58,42,.3);display:flex;flex-direction:column;align-items:center;text-align:center;opacity:0;transform:translate(-50%,-40%) scale(.86);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.8,.2,1)}
-  .paper-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,144,143,.6);border-radius:5px}
-  .gate.opening .paper-card{opacity:1;transform:translate(-50%,-50%) scale(1);transition-delay:.9s}
-  .paper-card img{width:150px;height:auto}
-  .paper-card .pc-names{font-family:var(--caps);font-size:19px;letter-spacing:2px;color:#4a2238;margin-top:10px}
   .gate-hint{font-family:var(--caps);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#4a2238;position:relative;z-index:1;transition:opacity .8s ease}
   .gate.opening .gate-hint{opacity:0}
   main{opacity:0;transition:opacity 2s ease}
@@ -148,10 +143,6 @@
     <div class="env-flap"></div>
     <div class="seal">S</div>
   </div>
-  <div class="paper-card" aria-hidden="true">
-    <img src="img/monogram.png" alt="">
-    <div class="pc-names">Isha &amp; Sourav</div>
-  </div>
   <p class="gate-hint" id="hint">Tap the seal to open</p>
 </div>
 <main id="site">
@@ -161,7 +152,7 @@
     <img class="band-bottom" src="img/bg_cover_bottom.jpg" alt="">
     <div class="arch">
       <div class="arch-shape" aria-hidden="true"></div>
-      <div style="position:relative;padding-bottom:20px">
+      <div style="position:relative;padding:0 22px 20px">
         <img class="shloka" src="img/shloka.jpg" alt="">
         <img class="ganesha" src="img/ganesha.png" alt="">
         <img class="monogram" src="img/monogram.png" alt="Isha and Sourav monogram">
@@ -341,7 +332,7 @@
     setTimeout(() => {
       gate.classList.add('gone');
       document.getElementById('site').classList.add('show');
-    }, 3000);
+    }, 1900);
   }
   env.addEventListener('click', open);
   env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
