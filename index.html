@@ -4,13 +4,291 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Isha &amp; Sourav — Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
-  html,body{margin:0;height:100%;background:#fdf6f0}
-  body{display:flex;align-items:center;justify-content:center;min-height:100vh}
-  video{display:block;width:100%;max-width:478px;height:auto;max-height:100vh;aspect-ratio:478/850;background:#fdf6f0;object-fit:contain}
+  :root{
+    --paper:#fcfaf3; --plum:#4a2238; --maroon:#6b2a3a; --gold:#a8803e; --gold-soft:#c9a45c;
+    --pink:#d6237d; --green:#3f5d2a; --leaf:#6b8f4e; --terracotta:#b5532a; --navy:#0f1b33;
+    --serif:'Cormorant Garamond', Georgia, serif; --caps:'Cinzel', Georgia, serif; --script:'Great Vibes', cursive;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#e9e1d2;color:var(--plum);font-family:var(--serif)}
+  main{max-width:478px;margin:0 auto;background:var(--paper);overflow:hidden;position:relative}
+  .page{position:relative;min-height:100vh;min-height:100svh;padding:28px 22px 40px;text-align:center;overflow:hidden;isolation:isolate}
+  .band-bottom{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none;z-index:0;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 90px);mask-image:linear-gradient(to bottom,transparent 0,#000 90px)}
+  .band-top{position:absolute;left:0;right:0;top:0;width:100%;pointer-events:none;z-index:0;opacity:.95;
+    -webkit-mask-image:linear-gradient(to top,transparent 0,#000 60px);mask-image:linear-gradient(to top,transparent 0,#000 60px)}
+  .page > div{position:relative;z-index:1}
+  .page > .spacer,.page > .cover-bottom-spacer{position:relative;z-index:1}
+  .caps{font-family:var(--caps);text-transform:uppercase;letter-spacing:.06em}
+  .head{font-weight:500;font-size:40px;line-height:1.1;margin:0}
+  .sub{font-style:italic;font-size:17px;line-height:1.5;margin:10px 0 0}
+  .date-row{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px auto 8px;max-width:330px;font-size:22px}
+  .date-row .rule{flex:1;height:1px;background:currentColor;opacity:.55}
+  .date-row .big{font-size:52px;line-height:1}
+  .date-row sup{font-size:.45em;vertical-align:top}
+  .time{font-size:19px;margin:14px 0 4px}
+  .venue{font-size:18px;line-height:1.5;margin:0}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
+  .reveal.in{opacity:1;transform:none}
+  .delay-1{transition-delay:.25s}.delay-2{transition-delay:.55s}.delay-3{transition-delay:.85s}.delay-4{transition-delay:1.15s}
+
+  /* Cover */
+  .cover{background:linear-gradient(#e8aea7 0,#e8aea7 9%,#fcfaf3 9.5%,#fcfaf3 100%)}
+  .arch{position:relative;margin:4px auto 0;width:86%;height:auto;padding-top:14px}
+  .arch-shape{position:absolute;inset:0;background:var(--paper);border-radius:999px 999px 0 0;box-shadow:0 0 0 3px #e0a27a inset}
+  .cover .shloka{width:150px;height:auto;margin:10px auto 0;display:block;opacity:.9}
+  .cover .ganesha{width:52px;height:auto;display:block;margin:22px auto 0;mix-blend-mode:multiply}
+  .cover .monogram{width:200px;height:auto;display:block;margin:18px auto 0;mix-blend-mode:multiply}
+  .couple-names{font-family:var(--caps);font-weight:700;color:var(--pink);font-size:30px;letter-spacing:.04em;margin:14px 0 0}
+  .cover .date{font-family:var(--caps);font-weight:700;color:var(--green);font-size:20px;margin:26px 0 0}
+  .cover .place{color:var(--leaf);font-size:19px;line-height:1.4;margin:6px 0 0}
+  .hashtag{font-style:italic;color:var(--pink);font-size:17px;margin:26px 0 0}
+  .countdown{display:flex;justify-content:center;gap:10px;margin:18px auto 0;font-family:var(--caps)}
+  .countdown div{background:rgba(255,255,255,.7);border:1px solid #e0b7a2;border-radius:6px;padding:8px 8px 6px;min-width:58px;color:var(--green)}
+  .countdown b{display:block;font-size:22px}
+  .countdown small{font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .cover-bottom-spacer{height:260px}
+
+  /* Intro */
+  .intro{background:linear-gradient(#bedddb 0,#dcece0 28%,#f3e7b5 70%,#f6e7a6 100%);color:#4a3b22}
+  .intro .lead{font-size:19px;line-height:1.6;margin:0}
+  .intro .bride-name,.intro .groom-name{font-size:46px;color:#8c2c2c;font-weight:500;margin:14px 0 0;line-height:1}
+  .intro .amp{font-size:40px;margin:6px 0 0;color:#5a4325}
+  .intro .of{font-size:17px;margin:10px 0 0}
+  .intro .parents{font-size:17px;line-height:1.55;margin:8px 0 0}
+  .intro .spacer{height:250px}
+
+  /* Haldi */
+  .haldi{background:linear-gradient(#fcf6d8 0,#fbf1c2 40%,#f7de7a 100%);color:#8a6a2e}
+  .haldi .head{color:#b8871f}
+  .haldi .sub{color:#8a6a2e}
+  .haldi .date-row{color:#b8871f}
+  .haldi .venue{color:#8a6a2e}
+  .haldi .spacer{height:330px}
+
+  /* Tilak & Sangeet */
+  .tilak{background:linear-gradient(#c79aaa 0,#dcb4c0 28%,#f2e3e8 62%,#f7f0f3 100%);color:#4a2238}
+  .tilak .head{font-family:var(--caps);font-weight:400;font-size:34px;letter-spacing:.02em;color:#3d1d2f}
+  .tilak .sub{font-family:var(--serif);color:#5a2c42}
+  .tilak .date-row{color:#4a2238}
+  .tilak .spacer{height:360px}
+
+  /* Mayra */
+  .mayra{background:linear-gradient(#fbe7d6 0,#fbd6c0 30%,#f8e4d0 100%);color:#8c4a2a}
+  .mayra .head{color:#8c4a2a}
+  .mayra .sub{color:#b5532a}
+  .mayra .date-row{color:#b5532a}
+  .mayra .spacer{height:300px}
+
+  /* Reception & Phera */
+  .reception{background:linear-gradient(#0c1426 0,#14203a 45%,#1d2b4b 100%);color:#f4efe2}
+  .reception .head{color:#e7c26a}
+  .reception .sub{color:#f1e7cf}
+  .reception .date-row{color:#e7c26a}
+  .reception .rule{background:#e7c26a!important}
+  .reception .split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px auto 0;max-width:360px}
+  .reception .split>div{padding:6px 10px}
+  .reception .split>div+div{border-left:1px solid rgba(231,194,106,.5)}
+  .reception .script{font-family:var(--script);font-size:34px;color:#e7c26a;line-height:1}
+  .reception .split p{margin:8px 0 0;font-size:16px;line-height:1.45}
+  .reception .venue{color:#f4efe2}
+  .reception .spacer{height:360px}
+
+  /* Families */
+  .families{background:linear-gradient(#e9f2ee 0,#f5f3e4 22%,#fdf6d7 100%);color:#6b2a3a}
+  .families h2{font-weight:400;font-size:38px;color:#a5772f;margin:0;line-height:1.15}
+  .families .names{font-family:var(--caps);font-size:14px;letter-spacing:.04em;line-height:1.6;margin:10px 0 0;color:#6b2a3a}
+  .families .block{margin:22px 0 0}
+  .families .spacer{height:250px}
+
+  /* Bride / Groom / RSVP */
+  .bride{background:linear-gradient(#f5ebe3 0,#fbf4e4 35%,#fbf0d6 100%);color:#5d2b3c}
+  .bride h2{font-weight:400;font-size:38px;color:#a68e5a;margin:0;line-height:1.15}
+  .bride .info{font-family:var(--caps);font-size:14px;letter-spacing:.04em;line-height:1.6;margin:10px 0 0}
+  .bride .block{margin:20px 0 0}
+  .bride .spacer{height:250px}
+
+  /* Petals (drifting in the page margins, as in the video) */
+  .petal{position:absolute;top:-30px;width:10px;height:16px;border-radius:70% 0 70% 0;background:linear-gradient(135deg,#f4c2b6,#e88f9a);opacity:.0;pointer-events:none;z-index:2;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.7}100%{transform:translate3d(18px,980px,0) rotate(260deg);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.petal{display:none}.reveal{transition:none;opacity:1;transform:none}}
 </style>
 </head>
 <body>
-  <video src="invite_video.mp4" controls playsinline preload="auto" aria-label="Isha and Sourav wedding invitation"></video>
+<main>
+
+  <!-- 1. Cover -->
+  <section class="page cover" id="cover">
+    <img class="band-bottom" src="img/bg_cover_bottom.jpg" alt="">
+    <div class="arch">
+      <div class="arch-shape" aria-hidden="true"></div>
+      <div style="position:relative;padding-bottom:20px">
+        <img class="shloka" src="img/shloka.jpg" alt="">
+        <img class="ganesha" src="img/ganesha.jpg" alt="">
+        <img class="monogram" src="img/monogram.jpg" alt="Isha and Sourav monogram">
+        <div class="couple-names reveal delay-1">ISHA &amp; SOURAV</div>
+        <div class="date reveal delay-2">25<sup>th</sup> - 26<sup>th</sup> January, 2027</div>
+        <div class="place reveal delay-2">ITC Fortune Select<br>Siliguri</div>
+        <div class="hashtag reveal delay-3">#SoUAndIShallBe</div>
+        <div class="countdown reveal delay-4" aria-label="Countdown to the Haldi Carnival">
+          <div><b id="cd-d">--</b><small>Days</small></div>
+          <div><b id="cd-h">--</b><small>Hours</small></div>
+          <div><b id="cd-m">--</b><small>Min</small></div>
+          <div><b id="cd-s">--</b><small>Sec</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-bottom-spacer"></div>
+  </section>
+
+  <!-- 2. Intro -->
+  <section class="page intro">
+    <img class="band-bottom" src="img/bg_intro_bottom.jpg" alt="">
+    <div style="margin-top:36px">
+      <p class="lead reveal">With hearts full of excitement and joy,<br>Bhutoria Family invite you to the wedding celebration</p>
+      <p class="of reveal delay-1">of</p>
+      <div class="bride-name reveal delay-1">Isha</div>
+      <p class="parents reveal delay-2">Grand D/o of Late Vimla Devi &amp; Late Shri Sumermal Bhutoria<br>D/o Smt. Sarla &amp; Shri Narendra Bhutoria</p>
+      <div class="amp reveal delay-2">&amp;</div>
+      <div class="groom-name reveal delay-3">Sourav</div>
+      <p class="parents reveal delay-3">Grand S/o of Late Sarbati Devi &amp; Late Magalchand Agarwal<br>S/o Smt. Kusum &amp; Shri Mohan Lal Agarwal</p>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- 3. Haldi Carnival -->
+  <section class="page haldi">
+    <img class="band-top" src="img/top_haldi.jpg" alt="" style="position:absolute;top:0">
+    <img class="band-bottom" src="img/bg_haldi_bottom.jpg" alt="">
+    <div style="margin-top:130px">
+      <h2 class="head reveal">Haldi Carnival</h2>
+      <p class="sub reveal delay-1">Splash of Haldi, Whiff of Chandan<br>Tunes of Music &amp; Loads of Laughter &amp; Fun!</p>
+      <div class="date-row reveal delay-2"><span class="rule"></span><span>Monday</span><span class="big">25<sup>th</sup></span><span>January</span><span class="rule"></span></div>
+      <p class="time reveal delay-2">12:30 pm onwards</p>
+      <p class="venue reveal delay-3">Pool Side, Roof Top<br>ITC Fortune Select</p>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- 4. Tilak & Sangeet -->
+  <section class="page tilak">
+    <img class="band-top" src="img/top_tilak.jpg" alt="" style="position:absolute;top:0">
+    <img class="band-bottom" src="img/bg_tilak_bottom.jpg" alt="">
+    <div style="margin-top:130px">
+      <h2 class="head reveal">Tilak &amp; Sangeet</h2>
+      <p class="sub reveal delay-1">An evening of fun, music &amp; dance</p>
+      <div class="date-row reveal delay-2"><span class="rule"></span><span>Monday</span><span class="big">25<sup>th</sup></span><span>January</span><span class="rule"></span></div>
+      <p class="time reveal delay-2">6:00 pm onwards</p>
+      <p class="venue reveal delay-3">Sampada Hall, Ground Floor<br>ITC Fortune Select</p>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- 5. Mayra -->
+  <section class="page mayra">
+    <img class="band-top" src="img/top_mayra.jpg" alt="" style="position:absolute;top:0">
+    <img class="band-bottom" src="img/bg_mayra_bottom.jpg" alt="">
+    <div style="margin-top:120px">
+      <h2 class="head reveal">Mayra</h2>
+      <p class="sub reveal delay-1">Bhaat bharan ne aayo,<br>Biro mharo, Bhaat bharan ne aayo</p>
+      <div class="date-row reveal delay-2"><span class="rule"></span><span>Tuesday</span><span class="big">26<sup>th</sup></span><span>January</span><span class="rule"></span></div>
+      <p class="time reveal delay-2">11:30 am onwards</p>
+      <p class="venue reveal delay-3">Alfresco Lawn, 3rd Floor<br>ITC Fortune Select</p>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- 6. Reception & Phera -->
+  <section class="page reception">
+    <img class="band-top" src="img/top_reception.jpg" alt="" style="position:absolute;top:0">
+    <img class="band-bottom" src="img/bg_reception_bottom.jpg" alt="">
+    <div style="margin-top:120px">
+      <h2 class="head reveal">Reception &amp; Phera</h2>
+      <p class="sub reveal delay-1">Let's celebrate the beginning of<br>their happily ever after</p>
+      <div class="date-row reveal delay-2"><span class="rule"></span><span>Tuesday</span><span class="big">26<sup>th</sup></span><span>January</span><span class="rule"></span></div>
+      <div class="split reveal delay-3">
+        <div><div class="script">Reception</div><p>7:00 pm onwards<br>Sampada Hall, Ground Floor</p></div>
+        <div><div class="script">Phera</div><p>11:30 pm onwards<br>Pool Side, Roof Top</p></div>
+      </div>
+      <p class="venue reveal delay-4" style="margin-top:22px">ITC Fortune Select</p>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- 7. Families -->
+  <section class="page families">
+    <img class="band-bottom" src="img/bg_families_bottom.jpg" alt="">
+    <div style="margin-top:30px">
+      <div class="block reveal"><h2>Dadera Side</h2>
+        <p class="names">Sunil, Sushila, Sanjay, Usha, Kunnal,<br>Saurabh &amp; entire Bhutoria Family</p>
+        <p class="names">(Ladnun - Mumbai)</p></div>
+      <div class="block reveal delay-1"><h2>Special Invitee</h2>
+        <p class="names">Umed &amp; Bela Gunecha<br>Satyam &amp; Shikha Daglia</p></div>
+      <div class="block reveal delay-2"><h2>Nanihal Paksh</h2>
+        <p class="names">Divine blessings of Late Shri Kewal Chand,<br>Sohan Devi &amp; Gyana Devi Bhurat</p>
+        <p class="names" style="margin-top:14px">Poonamchand, Mishrimal, Pukhraj, Rajesh,<br>Manoj, Suresh, Naresh, Arihant, Siddhartha,<br>Yashraj, Naman, Shubam, Jinendra Bhurat</p>
+        <p class="names" style="margin-top:14px">(Kuchera – Kolkata – Malda)</p></div>
+      <div class="block reveal delay-3"><h2>Warm Regards</h2>
+        <p class="names">Come celebrate our Masi's happily ever after with us!</p>
+        <p class="names">Love, Namaya &amp; Hridaan</p></div>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+  <!-- 8. Bride / Groom / RSVP -->
+  <section class="page bride">
+    <img class="band-bottom" src="img/bg_bride_bottom.jpg" alt="">
+    <div style="margin-top:30px">
+      <div class="block reveal"><h2>Bride Side</h2>
+        <p class="info">International Trade Impex,<br>Snap Solutions<br>93239 12306<br>Bombay/Pune/Gujarat</p></div>
+      <div class="block reveal delay-1"><h2>Groom Side</h2>
+        <p class="info">Shree Dhansiram Stores,<br>Subham &amp; Co. (CA)<br>97330 45157 / 78274 82447<br>D.S. Gurung Road, Kalimpong</p></div>
+      <div class="block reveal delay-2"><h2>RSVP</h2>
+        <p class="info">Narendra Bhutoria - 93239 12306<br>Sarla Bhutoria - 99204 75768<br>Kunnal Bhutoria - 90823 93412</p></div>
+    </div>
+    <div class="spacer"></div>
+  </section>
+
+</main>
+
+<script>
+  // Reveal each block as it scrolls into view
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Countdown to the Haldi Carnival, 25 January 2027, 12:30 pm IST
+  const target = new Date('2027-01-25T12:30:00+05:30').getTime();
+  function tick() {
+    const diff = Math.max(0, target - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    const s = Math.floor(diff / 1000) % 60;
+    document.getElementById('cd-d').textContent = d;
+    document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+    document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+    document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Falling petals in the margins of each page
+  document.querySelectorAll('.page').forEach(page => {
+    for (let i = 0; i < 7; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = (Math.random() * 92) + '%';
+      p.style.animationDuration = (9 + Math.random() * 7) + 's';
+      p.style.animationDelay = (-Math.random() * 14) + 's';
+      p.style.transform = 'scale(' + (0.7 + Math.random() * 0.6) + ')';
+      page.appendChild(p);
+    }
+  });
+</script>
 </body>
 </html>
